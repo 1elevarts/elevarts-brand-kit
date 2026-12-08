@@ -1,0 +1,91 @@
+/* Tokenurile elevarts.com (src/config/tokens.mjs), comune celor trei variante. Nicio valoare vizuală nu se scrie în afara lor. */
+:root {
+  --bg: #0d0d0d;
+  --surface-deep: #131517;
+  --surface: #1a1a1a;
+  --card-bg: #1c1f28;
+  --primary: #af18ed;
+  --primary-border: #8b2d91;
+  --primary-deep: #3e2487;
+  --primary-text: #c697d8;
+  --pink: #ec83bb;
+  --pink-hot: #fb2a72;
+  --grad-start: #e100e7;
+  --white: #ffffff;
+  --black: #000000;
+  --text: rgb(255 255 255 / 0.92);
+  --text-muted: rgba(255, 255, 255, 0.6);
+  --text-subtle: rgba(255, 255, 255, 0.55);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --nav-bg: rgba(22, 20, 30, 0.72);
+  --shade: rgba(13, 13, 13, 0.92);
+  --shade-mid: rgba(13, 13, 13, 0.6);
+  --shade-soft: rgba(13, 13, 13, 0.3);
+  --glow: rgba(175, 24, 237, 0.3);
+  --glow-pink: rgba(236, 131, 187, 0.18);
+  --glow-hot: rgba(251, 42, 114, 0.22);
+  --wa: #25d366;
+
+  --font-display: "General Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 40px; --space-8: 48px; --space-9: 64px; --space-10: 80px;
+  --space-11: 96px; --space-12: 120px; --space-13: 160px;
+
+  --text-xs: 13px; --text-sm: 14px; --text-base: 16px; --text-lg: 18px; --text-xl: 20px;
+  --text-2xl: 24px; --text-3xl: clamp(24px, 3vw, 32px); --text-4xl: clamp(30px, 4.2vw, 48px);
+  --text-5xl: clamp(36px, 5.6vw, 72px); --text-mega: clamp(48px, 9vw, 136px);
+  --text-stat: clamp(36px, 4.4vw, 60px);
+  --leading-tight: 1.04; --leading-snug: 1.35; --leading-normal: 1.6;
+  --track-wide: .14em;
+  --measure: 60ch;
+
+  --radius-sm: 10px; --radius: 16px; --radius-lg: 24px; --radius-xl: 32px; --radius-pill: 999px;
+  --dur: .25s; --dur-slow: .8s; --dur-marquee: 48s;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --page: 1240px;
+  color-scheme: dark;
+}
+@font-face { font-family: "General Sans"; src: url("fonts/GeneralSans-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("fonts/GeneralSans-Semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("fonts/GeneralSans-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/Manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--text); font: 400 var(--text-base)/var(--leading-normal) var(--font-sans); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: var(--radius-sm); }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: var(--leading-tight); margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+p { margin: 0; }
+.wrap { width: min(var(--page), 100% - 2 * var(--space-5)); margin-inline: auto; }
+.grad { background: linear-gradient(90deg, var(--grad-start), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1.12; padding-bottom: .04em; }
+.label { display: inline-flex; align-items: center; gap: var(--space-3); font: 600 var(--text-xs)/1 var(--font-display); letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--pink); }
+.label::after { content: ""; width: var(--space-9); height: 1px; background: linear-gradient(90deg, var(--pink), transparent); }
+.label.plain::after { display: none; }
+.btn { display: inline-flex; align-items: center; gap: var(--space-2); padding: 15px var(--space-6); border-radius: var(--radius-pill); font: 600 var(--text-base)/1 var(--font-display); text-decoration: none; border: 1px solid transparent; transition: transform var(--dur) var(--ease), box-shadow var(--dur), background var(--dur); }
+.btn-primary { background: var(--primary); color: var(--white); box-shadow: 0 10px 34px var(--glow); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 44px var(--glow); }
+.btn-ghost { background: var(--glass-bg); border-color: var(--border-strong); color: var(--text); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.btn-ghost:hover { background: var(--border); }
+.btn-wa { background: var(--wa); color: var(--bg); }
+.btn-wa:hover { transform: translateY(-2px); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+
+/* Banda de logo-uri care rulează (în buclă, dublată); se oprește pentru cine cere mișcare redusă */
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, var(--black) 10%, var(--black) 90%, transparent); mask-image: linear-gradient(90deg, transparent, var(--black) 10%, var(--black) 90%, transparent); }
+.marquee-track { display: flex; align-items: center; gap: var(--space-10); width: max-content; animation: marquee var(--dur-marquee) linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee img { height: 40px; width: auto; max-width: 150px; object-fit: contain; opacity: .75; }
+.marquee img.tall { height: 54px; }
+.marquee img.svg { filter: brightness(0) invert(1); opacity: .68; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
